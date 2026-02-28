@@ -1,5 +1,7 @@
 # ⚽ PeakPlay – Community Football Hub
 
+> **Important:** the application code lives inside the `peakplay/` subdirectory. When cloning the repo for the challenge you only need the `peakplay/` folder – everything else at the root is Codespaces scaffolding. See the “Quick Setup” section below for details.
+>
 > Built for volunteer managers and parents at **Peakhurst Stars FC** in the St George area, Sydney.
 
 **This repository is a submission for the [DEV Weekend Challenge 2026-02-28](https://dev.to/challenges/weekend-2026-02-28).**
@@ -193,9 +195,8 @@ Key items in `peakplay/`:
 
 When reviewers pull the repo they can run the quick setup steps above
 and deploy or run locally.  The project has been tested with Node 18+
-and Next.js 16.
+and Next.js 14.
 
 > For the challenge, follow the instructions above to run locally or
 deploy on Vercel; environment variables are required for Supabase to
 work, but the app will compile even without them (see `lib/supabase.ts`).
->>>>>>> 637b769 (Prepare PeakPlay submission…)
