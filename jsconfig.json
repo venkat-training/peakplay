@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    // allow `@/...` imports relative to the application root (peakplay)
+    "baseUrl": "./peakplay",
+    "paths": {
+      "@/*": ["*"]
+    }
+  }
+}

@@ -1,0 +1,260 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Bebas+Neue&display=swap');
+
+:root {
+  /* Core palette — light, vibrant, readable */
+  --bg-page:       #f0f4f8;
+  --bg-card:       #ffffff;
+  --bg-card-alt:   #f8fafc;
+  --border:        #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  /* Brand green – primary used for accents and header backgrounds. moved to a brighter tone for better contrast with dark text */
+  --green-primary: #4ade80; /* lighter, friendlier shade */
+  --green-light:   #dcfce7;
+  --green-dark:    #14532d;
+
+  /* Text */
+  --text-primary:  #0f172a;
+  --text-secondary:#475569;
+  --text-muted:    #94a3b8;
+
+  /* Accents */
+  --amber:  #d97706;
+  --amber-bg: #fef3c7;
+  --red:    #dc2626;
+  --red-bg: #fee2e2;
+  --blue:   #2563eb;
+  --blue-bg:#dbeafe;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-font-smoothing: antialiased; }
+
+
+/* ─── CARDS ─────────────────────────────────────── */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+}
+
+.card-hover {
+  transition: box-shadow 0.2s, border-color 0.2s, transform 0.15s;
+}
+.card-hover:hover {
+  box-shadow: 0 4px 16px rgba(22,163,74,0.12), 0 2px 6px rgba(0,0,0,0.06);
+  border-color: #86efac;
+  transform: translateY(-1px);
+}
+
+/* ─── HEADER STRIP ───────────────────────────────── */
+.app-header {
+  background: var(--green-primary);
+  color: white;
+  /* ensure header stands out but is not overpowering */
+  box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: 'Nunito', sans-serif;
+  min-height: 100vh;
+  padding-top: 2.5rem; /* make space for fixed header */
+}
+
+/* ─── BADGES ─────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.badge-match {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fcd34d;
+}
+
+.badge-training {
+  background: #dbeafe;
+  color: #1e40af;
+  border: 1px solid #93c5fd;
+}
+
+.badge-available {
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #86efac;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.badge-unavailable {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fca5a5;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ─── INPUTS ─────────────────────────────────────── */
+.field-input {
+  width: 100%;
+  background: var(--bg-card-alt);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  font-family: 'Nunito', sans-serif;
+  color: var(--text-primary);
+  transition: border-color 0.15s, box-shadow 0.15s;
+  outline: none;
+}
+.field-input::placeholder { color: var(--text-muted); }
+.field-input:focus {
+  border-color: var(--green-primary);
+  box-shadow: 0 0 0 3px rgba(22,163,74,0.12);
+}
+
+/* ─── BUTTONS ─────────────────────────────────────── */
+.btn-going {
+  background: var(--green-primary);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 20px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  font-family: 'Nunito', sans-serif;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+  box-shadow: 0 2px 8px rgba(22,163,74,0.3);
+}
+.btn-going:hover {
+  background: #15803d;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(22,163,74,0.4);
+}
+.btn-going:active { transform: translateY(0); }
+.btn-going:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.btn-cantgo {
+  background: white;
+  color: var(--red);
+  border: 2px solid #fca5a5;
+  border-radius: 12px;
+  padding: 14px 20px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  font-family: 'Nunito', sans-serif;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+.btn-cantgo:hover {
+  background: #fee2e2;
+  border-color: #f87171;
+  transform: translateY(-1px);
+}
+.btn-cantgo:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+/* ─── SECTION LABELS ─────────────────────────────── */
+.section-label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ─── STAT BOX ───────────────────────────────────── */
+.stat-box {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 12px;
+  text-align: center;
+}
+
+/* ─── ANNOUNCEMENT CARDS ─────────────────────────── */
+.ann-warning { border-left: 4px solid var(--amber); background: #fffbeb; }
+.ann-success  { border-left: 4px solid var(--green-primary); background: #f0fdf4; }
+.ann-info     { border-left: 4px solid var(--blue); background: #eff6ff; }
+
+/* ─── ANIMATIONS ─────────────────────────────────── */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.animate-slide-up { animation: slideUp 0.35s ease-out forwards; }
+.animate-fade-in  { animation: fadeIn 0.3s ease-out forwards; }
+.animate-scale-in { animation: scaleIn 0.3s ease-out forwards; }
+
+.stagger-1 { animation-delay: 0.05s; opacity: 0; }
+.stagger-2 { animation-delay: 0.10s; opacity: 0; }
+.stagger-3 { animation-delay: 0.15s; opacity: 0; }
+.stagger-4 { animation-delay: 0.20s; opacity: 0; }
+.stagger-5 { animation-delay: 0.25s; opacity: 0; }
+
+/* ─── SCROLLBAR ──────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+/* ─── PITCH HEADER PATTERN ───────────────────────── */
+.hero-pattern {
+  /* use a slightly desaturated background so white text feels less harsh, and
+     add more opacity to the grid lines for a softer effect */
+  background-color: var(--green-primary);
+  background-image:
+    repeating-linear-gradient(
+      0deg, transparent, transparent 28px,
+      rgba(255,255,255,0.06) 28px, rgba(255,255,255,0.06) 29px
+    ),
+    repeating-linear-gradient(
+      90deg, transparent, transparent 28px,
+      rgba(255,255,255,0.06) 28px, rgba(255,255,255,0.06) 29px
+    );
+}
