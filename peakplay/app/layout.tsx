@@ -24,6 +24,17 @@ export default function RootLayout({
         <main className="flex-1">
           {children}
         </main>
+        {/* Footer badge */}
+        <footer className="w-full py-4 text-center border-t border-gray-200">
+          <a 
+            href="https://dev.to/devteam/happening-now-dev-weekend-challenge-submissions-due-march-2-at-759am-utc-5fg8" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="text-xs text-green-600 hover:text-green-700 underline"
+          >
+            Built for the DEV Weekend Challenge
+          </a>
+        </footer>
       </body>
     </html>
   )
