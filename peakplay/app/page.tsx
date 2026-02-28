@@ -63,7 +63,7 @@ export default async function HomePage() {
       <div className="flex justify-center -mt-4 mb-6 relative z-10">
         <div className="inline-flex items-center gap-2 bg-white border border-green-200 shadow-md rounded-full px-4 py-2">
           <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-          <span className="text-green-700 text-xs font-bold">2026 Season · Apr – Oct</span>
+          <span className="text-green-700 text-xs font-bold">Pre-Season Training · March 2026</span>
         </div>
       </div>
 
